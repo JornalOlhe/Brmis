@@ -1,25 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   AtSign,
-  Check,
   MapPin,
   Menu,
   X,
 } from "lucide-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ButtonHTMLAttributes,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import heroSmall from "@/assets/brmis-hero-1080.webp";
 import heroMedium from "@/assets/brmis-hero-1600.webp";
@@ -55,12 +44,6 @@ const SITE_URL = (
   import.meta.env["VITE_SITE_URL"] || "https://jornalolhe.github.io/Brmis"
 ).replace(/\/$/, "");
 const SITE_ORIGIN = new URL(SITE_URL).origin;
-const projectTypes: Record<string, string> = {
-  residencial: "Residencial",
-  comercial: "Comercial",
-  gestao: "Gestão de obra",
-  outro: "Outro",
-};
 
 const description =
   "Há mais de 15 anos, a BRMIS transforma projetos em obras de alto padrão com planejamento, gestão técnica e excelência de execução.";
@@ -129,49 +112,8 @@ const navigation = [
   ["Contato", "#contato"],
 ] as const;
 
-const formSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "Informe seu nome.")
-    .max(100, "Use até 100 caracteres."),
-  phone: z
-    .string()
-    .trim()
-    .min(8, "Informe um telefone válido.")
-    .max(20, "Use até 20 caracteres.")
-    .regex(/^[0-9+()\-\s]+$/, "Use apenas números e símbolos de telefone."),
-  email: z
-    .string()
-    .trim()
-    .email("Informe um e-mail válido.")
-    .max(255, "Use até 255 caracteres."),
-  projectType: z.string().min(1, "Selecione o tipo de projeto."),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Conte um pouco mais sobre o projeto.")
-    .max(1200, "Use até 1.200 caracteres."),
-});
-type FormData = z.infer<typeof formSchema>;
-
 /** Custom properties consumed by the motion rules in styles.css. */
 const vars = (values: Record<string, number>) => values as CSSProperties;
-
-function ActionButton({
-  className = "",
-  children,
-  ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
-  return (
-    <button
-      className={`group inline-flex min-h-12 items-center justify-center gap-3 border border-signal bg-signal px-6 text-sm font-semibold text-primary-foreground transition-colors duration-300 hover:bg-transparent hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-}
 
 function BrandMark({ className = "" }: { className?: string }) {
   return (
@@ -411,49 +353,10 @@ function SectionHeading({
   );
 }
 
-function Field({
-  label,
-  error,
-  children,
-}: {
-  label: string;
-  error: string | undefined;
-  children: ReactNode;
-}) {
-  return (
-    <label className="block">
-      <span className="technical-label text-muted-foreground">{label}</span>
-      <span className="field-control mt-1">{children}</span>
-      {error && (
-        <span className="mt-2 block text-xs text-destructive" role="alert">
-          {error}
-        </span>
-      )}
-    </label>
-  );
-}
-
 function Index() {
   useReveal();
   const heroRef = useRef<HTMLElement>(null);
   const markRef = useRef<HTMLParagraphElement>(null);
-  const [submitted, setSubmitted] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<FormData>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      email: "",
-      projectType: "",
-      message: "",
-    },
-  });
-
   // The hero recedes as the page scrolls over it; once fully covered it stops animating.
   useEffect(() => {
     const hero = heroRef.current;
@@ -472,18 +375,6 @@ function Index() {
     "--enter",
     (rect, viewport) => (viewport - rect.top) / rect.height,
   );
-
-  const onSubmit = async (data: FormData) => {
-    const text = `Olá, BRMIS! Meu nome é ${data.name}.\nTipo de projeto: ${projectTypes[data.projectType] ?? data.projectType}\nTelefone: ${data.phone}\nE-mail: ${data.email}\n\n${data.message}`;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      /* clipboard indisponível */
-    }
-    window.open(INSTAGRAM, "_blank", "noopener");
-    setSubmitted(true);
-    reset();
-  };
 
   return (
     <main id="conteudo" className="overflow-x-clip bg-night">
@@ -535,7 +426,7 @@ function Index() {
               style={vars({ "--d": 150 })}
             >
               <span className="ch-line h-px w-12 origin-left bg-signal" />{" "}
-              Construção civil de alto padrão
+              Construção civil de alto padrão · Indaiatuba e região, SP
             </p>
             <h1
               id="hero-title"
@@ -798,167 +689,60 @@ function Index() {
                     </li>
                   ))}
                 </ol>
-                <div className="reveal mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                  <a
-                    href={WHATSAPP}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Falar com Bruno Brito pelo WhatsApp"
-                    className="group flex items-center gap-4 border border-foreground/15 bg-card p-5 transition-colors duration-300 hover:border-signal"
-                  >
-                    <span className="grid size-11 shrink-0 place-items-center bg-night text-paper transition-colors duration-300 group-hover:bg-signal">
-                      <WhatsAppIcon className="size-5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="technical-label block text-muted-foreground">
-                        WhatsApp · Bruno Brito
-                      </span>
-                      <span className="mt-1.5 block truncate font-semibold">
-                        {WHATSAPP_LABEL}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
-                  </a>
-                  <a
-                    href={INSTAGRAM}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 border border-foreground/15 bg-card p-5 transition-colors duration-300 hover:border-signal"
-                  >
-                    <span className="grid size-11 shrink-0 place-items-center bg-night text-paper transition-colors duration-300 group-hover:bg-signal">
-                      <AtSign className="size-5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="technical-label block text-muted-foreground">
-                        Instagram
-                      </span>
-                      <span className="mt-1.5 block truncate font-semibold">
-                        @brmis_construtora
-                      </span>
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
-                  </a>
-                  <div className="flex items-center gap-4 border border-foreground/15 bg-card p-5">
-                    <span className="grid size-11 shrink-0 place-items-center bg-night text-paper">
-                      <MapPin className="size-5" />
-                    </span>
-                    <span>
-                      <span className="technical-label block text-muted-foreground">
-                        Atuação
-                      </span>
-                      <span className="mt-1.5 block font-semibold">
-                        Indaiatuba e região · SP
-                      </span>
-                    </span>
-                  </div>
-                </div>
               </div>
 
               <div className="reveal lg:col-span-7">
-                <form
-                  onSubmit={handleSubmit(onSubmit)}
-                  noValidate
-                  className="grid gap-7 border border-foreground/15 bg-card p-6 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.35)] sm:p-10"
-                  aria-label="Formulário para solicitar projeto"
-                >
-                  <div className="flex flex-col gap-2 border-b border-foreground/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <p className="technical-label text-signal">
-                        Solicitar orçamento
-                      </p>
-                      <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">
-                        Fale sobre a sua obra
-                      </h3>
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      Leva menos de 2 minutos.
+                <div className="flex h-full flex-col justify-between gap-14 bg-night p-8 text-paper sm:p-12">
+                  <div>
+                    <p className="technical-label text-signal">
+                      Fale direto com a BRMIS
+                    </p>
+                    <h3 className="mt-4 max-w-lg font-display text-3xl font-medium leading-[1.1] md:text-5xl">
+                      Conversa direta, sem formulário.
+                    </h3>
+                    <p className="mt-5 max-w-md leading-relaxed text-paper/65">
+                      Chame o Bruno no WhatsApp e conte o tipo de obra, a
+                      localização e o prazo que você tem em mente.
                     </p>
                   </div>
-                  {submitted && (
-                    <div
-                      role="status"
-                      className="panel-in flex items-start gap-3 border border-signal bg-signal/10 p-4 text-sm"
+                  <div>
+                    <a
+                      href={WHATSAPP}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Falar com Bruno Brito pelo WhatsApp"
+                      className="group flex items-center gap-5 border border-signal bg-signal p-6 text-primary-foreground transition-colors duration-300 hover:bg-transparent hover:text-signal sm:p-8"
                     >
-                      <Check className="mt-0.5 size-5 shrink-0 text-signal" />
-                      <span>
-                        <strong className="block">
-                          Mensagem pronta e copiada.
-                        </strong>
-                        Abrimos o Instagram da BRMIS: cole a mensagem no Direct
-                        para enviar.
+                      <WhatsAppIcon className="size-9 shrink-0 sm:size-11" />
+                      <span className="min-w-0 flex-1">
+                        <span className="technical-label block opacity-80">
+                          WhatsApp · Bruno Brito
+                        </span>
+                        <span className="mt-2 block font-display text-2xl font-semibold sm:text-4xl">
+                          {WHATSAPP_LABEL}
+                        </span>
                       </span>
-                    </div>
-                  )}
-                  <div className="grid gap-7 sm:grid-cols-2">
-                    <Field label="Nome" error={errors.name?.message}>
-                      <input
-                        {...register("name")}
-                        aria-invalid={Boolean(errors.name)}
-                        autoComplete="name"
-                        placeholder="Seu nome"
-                      />
-                    </Field>
-                    <Field
-                      label="Telefone / WhatsApp"
-                      error={errors.phone?.message}
+                      <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                    <a
+                      href={INSTAGRAM}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-3 flex items-center gap-4 border border-paper/20 p-5 transition-colors duration-300 hover:border-signal"
                     >
-                      <input
-                        {...register("phone")}
-                        aria-invalid={Boolean(errors.phone)}
-                        autoComplete="tel"
-                        inputMode="tel"
-                        placeholder="(00) 00000-0000"
-                      />
-                    </Field>
+                      <AtSign className="size-5 shrink-0 text-paper/70 transition-colors duration-300 group-hover:text-signal" />
+                      <span className="min-w-0 flex-1">
+                        <span className="technical-label block text-paper/45">
+                          Instagram
+                        </span>
+                        <span className="mt-1.5 block truncate font-semibold">
+                          @brmis_construtora
+                        </span>
+                      </span>
+                      <ArrowUpRight className="size-4 shrink-0 text-paper/50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+                    </a>
                   </div>
-                  <div className="grid gap-7 sm:grid-cols-2">
-                    <Field label="E-mail" error={errors.email?.message}>
-                      <input
-                        {...register("email")}
-                        aria-invalid={Boolean(errors.email)}
-                        autoComplete="email"
-                        inputMode="email"
-                        placeholder="voce@exemplo.com.br"
-                      />
-                    </Field>
-                    <Field
-                      label="Tipo de projeto"
-                      error={errors.projectType?.message}
-                    >
-                      <select
-                        {...register("projectType")}
-                        aria-invalid={Boolean(errors.projectType)}
-                        defaultValue=""
-                      >
-                        <option value="" disabled>
-                          Selecione
-                        </option>
-                        <option value="residencial">Residencial</option>
-                        <option value="comercial">Comercial</option>
-                        <option value="gestao">Gestão de obra</option>
-                        <option value="outro">Outro</option>
-                      </select>
-                    </Field>
-                  </div>
-                  <Field label="Mensagem" error={errors.message?.message}>
-                    <textarea
-                      {...register("message")}
-                      aria-invalid={Boolean(errors.message)}
-                      rows={4}
-                      placeholder="Conte brevemente sobre o projeto, localização e momento atual."
-                    />
-                  </Field>
-                  <div className="flex flex-col items-stretch gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="text-xs leading-relaxed text-muted-foreground sm:max-w-xs">
-                      Residencial, comercial e gestão de obra. Seus dados são
-                      usados apenas para este atendimento.
-                    </span>
-                    <ActionButton type="submit" disabled={isSubmitting}>
-                      Enviar solicitação
-                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </ActionButton>
-                  </div>
-                </form>
+                </div>
               </div>
             </div>
           </div>
