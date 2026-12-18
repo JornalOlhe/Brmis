@@ -109,6 +109,7 @@ export const Route = createFileRoute("/")({
 const navigation = [
   ["Sobre", "#sobre"],
   ["Projetos", "#projetos"],
+  ["Em breve", "#em-breve"],
   ["Método", "#metodo"],
   ["Contato", "#contato"],
 ] as const;
@@ -427,7 +428,10 @@ function Index() {
               style={vars({ "--d": 150 })}
             >
               <span className="ch-line h-px w-12 origin-left bg-signal" />{" "}
-              Construção civil de alto padrão · Indaiatuba e região, SP
+              <span>
+                Construção civil de alto padrão
+                <span className="hidden sm:inline"> · Indaiatuba e região, SP</span>
+              </span>
             </p>
             <h1
               id="hero-title"
@@ -464,7 +468,7 @@ function Index() {
                 <strong className="font-display text-2xl text-paper">
                   +15
                 </strong>
-                <span className="block text-xs text-paper/55">
+                <span className="block text-xs text-paper/75">
                   anos de mercado
                 </span>
               </div>
@@ -472,7 +476,7 @@ function Index() {
                 <strong className="font-display text-2xl text-paper">
                   +45
                 </strong>
-                <span className="block text-xs text-paper/55">
+                <span className="block text-xs text-paper/75">
                   obras realizadas
                 </span>
               </div>
@@ -732,10 +736,10 @@ function Index() {
                     >
                       <WhatsAppIcon className="size-9 shrink-0 sm:size-11" />
                       <span className="min-w-0 flex-1">
-                        <span className="technical-label block opacity-80">
-                          WhatsApp · Bruno Brito
+                        <span className="technical-label block whitespace-nowrap opacity-90">
+                          WhatsApp · Bruno
                         </span>
-                        <span className="mt-2 block font-display text-2xl font-semibold sm:text-4xl">
+                        <span className="mt-2 block whitespace-nowrap font-display text-[1.4rem] font-semibold sm:text-4xl">
                           {WHATSAPP_LABEL}
                         </span>
                       </span>
@@ -749,7 +753,7 @@ function Index() {
                     >
                       <AtSign className="size-5 shrink-0 text-paper/70 transition-colors duration-300 group-hover:text-signal" />
                       <span className="min-w-0 flex-1">
-                        <span className="technical-label block text-paper/45">
+                        <span className="technical-label block text-paper/60">
                           Instagram
                         </span>
                         <span className="mt-1.5 block truncate font-semibold">
@@ -782,7 +786,7 @@ function Index() {
                 </a>
               </div>
               <nav aria-label="Rodapé" className="md:col-span-3 md:col-start-7">
-                <p className="technical-label text-paper/40">Navegação</p>
+                <p className="technical-label text-paper/55">Navegação</p>
                 <ul className="mt-5 grid gap-3 text-sm">
                   {navigation.map(([label, href]) => (
                     <li key={href}>
@@ -797,7 +801,7 @@ function Index() {
                 </ul>
               </nav>
               <div className="md:col-span-3">
-                <p className="technical-label text-paper/40">Contato</p>
+                <p className="technical-label text-paper/55">Contato</p>
                 <ul className="mt-5 grid gap-3 text-sm text-paper/70">
                   <li>
                     <a
@@ -828,7 +832,7 @@ function Index() {
                 </ul>
               </div>
             </div>
-            <div className="flex flex-col gap-4 pt-6 text-xs text-paper/40 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 pt-6 text-xs text-paper/55 md:flex-row md:items-center md:justify-between">
               <p>
                 © 2026 BRMIS Construtora · Bruno · Roberto · Marcos · Ilinildo ·
                 Silvio

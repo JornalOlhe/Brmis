@@ -348,15 +348,15 @@ export function ProjetosCarousel() {
             {casa && (
               <dl className="grid grid-cols-3 border-t border-paper/15 pt-4 text-xs md:col-span-4 md:col-start-9">
                 <div>
-                  <dt className="technical-label text-paper/40">Tipo</dt>
+                  <dt className="technical-label text-paper/55">Tipo</dt>
                   <dd className="mt-2 text-paper/85">Residencial</dd>
                 </div>
                 <div>
-                  <dt className="technical-label text-paper/40">Ano</dt>
+                  <dt className="technical-label text-paper/55">Ano</dt>
                   <dd className="mt-2 text-paper/85">2026</dd>
                 </div>
                 <div>
-                  <dt className="technical-label text-paper/40">Status</dt>
+                  <dt className="technical-label text-paper/55">Status</dt>
                   <dd className="mt-2 text-signal">Em obra</dd>
                 </div>
               </dl>
@@ -370,7 +370,7 @@ export function ProjetosCarousel() {
           />
           <div className="mt-10 flex flex-col gap-6 border-t border-paper/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
             {casa && (
-              <p className="max-w-md text-xs leading-relaxed text-paper/40">
+              <p className="max-w-md text-xs leading-relaxed text-paper/55">
                 Imagens ilustrativas do projeto de interiores Casa Horizonte,
                 por Mawé Arquitetura.
               </p>

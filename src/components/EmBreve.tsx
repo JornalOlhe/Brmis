@@ -80,15 +80,15 @@ export function EmBreve() {
         </p>
         <dl className="grid grid-cols-3 border-t border-paper/15 pt-4 text-xs md:col-span-4 md:col-start-9">
           <div>
-            <dt className="technical-label text-paper/40">Tipo</dt>
+            <dt className="technical-label text-paper/55">Tipo</dt>
             <dd className="mt-2 text-paper/85">Residencial</dd>
           </div>
           <div>
-            <dt className="technical-label text-paper/40">Região</dt>
+            <dt className="technical-label text-paper/55">Região</dt>
             <dd className="mt-2 text-paper/85">Indaiatuba e região</dd>
           </div>
           <div>
-            <dt className="technical-label text-paper/40">Status</dt>
+            <dt className="technical-label text-paper/55">Status</dt>
             <dd className="mt-2 text-signal">Reta final</dd>
           </div>
         </dl>
@@ -100,7 +100,7 @@ export function EmBreve() {
         duration={5000}
       />
       <div className="mt-10 flex flex-col gap-6 border-t border-paper/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-xs leading-relaxed text-paper/40">
+        <p className="max-w-md text-xs leading-relaxed text-paper/55">
           Fotos reais do canteiro de obras, registradas pela equipe da BRMIS.
         </p>
         <a
