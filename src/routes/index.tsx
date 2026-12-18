@@ -14,6 +14,7 @@ import heroSmall from "@/assets/brmis-hero-1080.webp";
 import heroMedium from "@/assets/brmis-hero-1600.webp";
 import heroLarge from "@/assets/brmis-hero-2560.webp";
 import heroImage from "@/assets/brmis-hero.jpg";
+import { EmBreve } from "@/components/EmBreve";
 import { MethodSteps } from "@/components/MethodSteps";
 import { ProjetosCarousel } from "@/components/ProjectGalleries";
 import { ScrubText, SplitText } from "@/components/Text";
@@ -571,10 +572,26 @@ function Index() {
           </div>
         </section>
 
-        <section id="metodo" className="py-24 md:py-36">
+        <section
+          id="em-breve"
+          aria-label="Em breve, mais uma família"
+          className="bg-secondary pb-20 pt-24 text-paper md:pb-28 md:pt-36"
+        >
           <div className="section-shell">
             <SectionHeading
               number="03"
+              eyebrow="Em breve"
+              title="Em breve, mais uma família."
+              light
+            />
+            <EmBreve />
+          </div>
+        </section>
+
+        <section id="metodo" className="py-24 md:py-36">
+          <div className="section-shell">
+            <SectionHeading
+              number="04"
               eyebrow="Método"
               title="Controle do primeiro traço à última entrega."
             />
@@ -642,7 +659,7 @@ function Index() {
         <section id="contato" className="bg-paper py-24 md:py-36">
           <div className="section-shell">
             <SectionHeading
-              number="04"
+              number="05"
               eyebrow="Contato"
               title="Vamos construir algo que permaneça?"
             />
