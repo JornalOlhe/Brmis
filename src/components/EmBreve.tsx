@@ -84,12 +84,12 @@ export function EmBreve() {
             <dd className="mt-2 text-paper/85">Residencial</dd>
           </div>
           <div>
-            <dt className="technical-label text-paper/40">Fotos</dt>
-            <dd className="mt-2 text-paper/85">{slides.length}</dd>
+            <dt className="technical-label text-paper/40">Região</dt>
+            <dd className="mt-2 text-paper/85">Indaiatuba e região</dd>
           </div>
           <div>
             <dt className="technical-label text-paper/40">Status</dt>
-            <dd className="mt-2 text-signal">Em breve</dd>
+            <dd className="mt-2 text-signal">Reta final</dd>
           </div>
         </dl>
       </div>
