@@ -125,7 +125,7 @@ function BrandMark({ className = "" }: { className?: string }) {
       className={`font-display text-xl font-bold tracking-[0.12em] text-paper ${className}`}
     >
       <span className="mr-1 text-signal">B</span>RMIS{" "}
-      <span className="hidden text-[0.55rem] font-medium uppercase tracking-[0.18em] opacity-60 sm:inline">
+      <span className="hidden text-[0.55rem] font-medium uppercase tracking-[0.18em] opacity-60 xl:inline">
         Construtora
       </span>
     </a>
