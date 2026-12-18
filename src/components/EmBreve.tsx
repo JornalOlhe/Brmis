@@ -21,52 +21,52 @@ const eb = (n: string) => ({
 
 const slides: Slide[] = [
   {
+    ...eb("03"),
+    area: "Fachada",
+    title: "Pórtico de entrada em pedra e madeira",
+    text: "Volumes em concreto e pedra natural recebem os últimos acabamentos.",
+  },
+  {
+    ...eb("04"),
+    area: "Interiores",
+    title: "Escada escultural e parede em pedra",
+    text: "Pé-direito duplo e luz natural em um grande vão de integração.",
+  },
+  {
     ...eb("01"),
     area: "Fachada",
     title: "Fachada em fase final",
     text: "Pedra natural, concreto aparente e cobertura em balanço compõem a entrada da casa.",
   },
   {
-    ...eb("02"),
-    area: "Acesso",
-    title: "Escadaria de acesso e paisagismo",
-    text: "Degraus largos e jardim já em formação conduzem até o pórtico de entrada.",
-  },
-  {
-    ...eb("03"),
-    area: "Fachada",
-    title: "Pórtico em pedra e madeira",
-    text: "Detalhes em madeira e porcelanato recebem os últimos acabamentos.",
-  },
-  {
-    ...eb("04"),
-    area: "Interiores",
-    title: "Escada escultural e parede em pedra",
-    text: "Pé-direito duplo, luz natural e uma parede em pedra que vai do piso ao teto.",
-  },
-  {
     ...eb("05"),
     area: "Lazer",
     title: "Piscina e deck de madeira",
-    text: "Pátio interno com piscina, bancada em pedra e deck em porcelanato amadeirado.",
-  },
-  {
-    ...eb("06"),
-    area: "Vista",
-    title: "Vista do terraço",
-    text: "O terraço abre a casa para o horizonte e para o verde do condomínio.",
-  },
-  {
-    ...eb("07"),
-    area: "Interiores",
-    title: "Ambiente com varanda e luz natural",
-    text: "Esquadrias amplas e acabamento limpo, prontos para receber o mobiliário.",
+    text: "Pátio interno com piscina, bancada em pedra e deck amadeirado.",
   },
   {
     ...eb("08"),
     area: "Interiores",
     title: "Living com pé-direito duplo",
-    text: "Integração entre estar, escada e área externa em um único grande vão.",
+    text: "Estar, escada e área externa integrados em um único ambiente.",
+  },
+  {
+    ...eb("06"),
+    area: "Vista",
+    title: "Vista do terraço",
+    text: "O terraço abre a casa para a paisagem do entorno.",
+  },
+  {
+    ...eb("07"),
+    area: "Interiores",
+    title: "Ambiente com varanda",
+    text: "Esquadrias amplas e boa entrada de luz natural.",
+  },
+  {
+    ...eb("02"),
+    area: "Acesso",
+    title: "Escadaria de acesso",
+    text: "Degraus largos conduzem ao pórtico de entrada.",
   },
 ];
 
